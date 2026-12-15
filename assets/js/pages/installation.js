@@ -109,7 +109,7 @@ App.Pages.Installation = (function () {
 
             $fields.filter('input[maxlength]').each((index, field) => {
                 const $field = $(field);
-                const maxLength = parseInt($field.attr('maxlength'), 10);
+                const maxLength = Number.parseInt($field.attr('maxlength'), 10);
 
                 if (maxLength > 0 && $field.val().length > maxLength) {
                     $field.addClass('is-invalid');
@@ -128,7 +128,7 @@ App.Pages.Installation = (function () {
                     throw new Error(lang('fields_are_required'));
                 }
 
-                if (/<[^>]*>/.test($field.val())) {
+                if (/<[^<>]*>/.test($field.val())) {
                     $field.addClass('is-invalid');
                     throw new Error('HTML tags are not allowed in name fields.');
                 }
